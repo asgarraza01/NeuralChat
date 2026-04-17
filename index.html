@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuralChat — AI Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-mark">N</span>
+      <span class="logo-text">NeuralChat</span>
+    </div>
+
+    <button class="new-chat-btn" id="newChatBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      New Chat
+    </button>
+
+    <!-- Chat history list -->
+    <nav class="history-nav">
+      <p class="history-label">Recent</p>
+      <ul class="history-list" id="historyList">
+        <!-- Populated by JS -->
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="model-badge">
+        <span class="dot"></span>
+        GPT-4o Mini
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════
+       MAIN CHAT AREA
+  ═══════════════════════════════════════ -->
+  <main class="chat-layout">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <span class="topbar-title">AI Assistant</span>
+      <button class="clear-btn" id="clearBtn" title="Clear conversation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14H6L5 6"/>
+          <path d="M10 11v6M14 11v6"/>
+          <path d="M9 6V4h6v2"/>
+        </svg>
+        Clear
+      </button>
+    </header>
+
+    <!-- Messages container -->
+    <section class="messages-container" id="messagesContainer">
+
+      <!-- Empty state shown when no messages -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">Microsoft.QuickAction.BatterySaver
+            <circle cx="32" cy="32" r="28"/>
+            <path d="M20 28 Q32 18 44 28"/>
+            <circle cx="24" cy="34" r="3" fill="currentColor" stroke="none"/>
+            <circle cx="40" cy="34" r="3" fill="currentColor" stroke="none"/>
+            <path d="M24 44 Q32 50 40 44"/>
+          </svg>
+        </div>
+        <h2>How can I help you today?</h2>
+        <p>Ask me anything — I'm powered by GPT-4o Mini.</p>
+        <div class="suggestion-chips">
+          <button class="chip" data-text="Explain quantum computing in simple terms">💡 Explain quantum computing</button>
+          <button class="chip" data-text="Write a Python function to reverse a linked list">🐍 Reverse a linked list</button>
+          <button class="chip" data-text="What are 5 productivity tips for remote workers?">⚡ Productivity tips</button>
+          <button class="chip" data-text="Tell me a short creative story about a robot learning to dream">🤖 Robot story</button>
+        </div>
+      </div>
+
+      <!-- Messages rendered here by JS -->
+
+    </section>
+
+    <!-- Input area -->
+    <footer class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="userInput"
+          placeholder="Message NeuralChat…"
+          rows="1"
+          autocomplete="off"
+          spellcheck="true"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" aria-label="Send message" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <p class="input-hint">NeuralChat may produce inaccurate information. Use judgment before acting on responses.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
